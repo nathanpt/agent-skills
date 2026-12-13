@@ -321,7 +321,7 @@ class ProjectFoundationStandardRulesV11Tests(unittest.TestCase):
 
     def test_marker_carries_version_and_warning(self):
         marker = re.search(r"<!-- BEGIN STANDARD RULES[^>]*-->\s*", self.ref).group(0)
-        self.assertIn("v1.4", marker)
+        self.assertIn("v1.5", marker)
         self.assertIn("do not edit in place", marker)
 
     def test_all_standard_sections_present(self):

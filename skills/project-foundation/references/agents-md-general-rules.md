@@ -49,7 +49,7 @@ silently omitted.
 Everything between the markers is Part 2. Reproduce it byte for byte, marker included.
 
 ```markdown
-<!-- BEGIN STANDARD RULES v1.4 — identical across all projects; do not edit in place -->
+<!-- BEGIN STANDARD RULES v1.5 — identical across all projects; do not edit in place -->
 ### Planning
 
 Before writing code, state the plan abstractly: what the system does, which boundaries the change crosses, what data moves and in which direction, and what would prove the change works. Do not enumerate implementation steps as a substitute for understanding the shape of the problem.
@@ -141,7 +141,7 @@ that was not executed. Distinguish implemented from verified. Report complete or
 passing only when the applicable required checks have run and passed; otherwise
 state what remains unverified and what evidence would close it.
 
-End any turn that reports on long-running or delegated work with a short status: **Goal**, **Done**, **Next**, **Docs**, **Needs you** (or "nothing"). **Docs** names the routed documents this change updated, or states that no routed document describes it.
+End any turn that reports on long-running or delegated work with a short status: **Goal**, **Done**, **Next**, **Docs**, **Needs you** (or "nothing"). **Done** states where the commits landed: on the trunk, naming the direct commit or merge sha; on an unmerged branch, naming the branch and sha; or uncommitted. **Docs** names the routed documents this change updated, or states that no routed document describes it.
 
 ### Instruction hygiene
 
@@ -162,7 +162,9 @@ Part 2 against the roughly 200-line budget, with hard constraints under 15.
 - All ten sections are present: Planning, Testing, End-to-end verification, Invariants
   and boundaries, Change discipline, Session discipline, Verification errors,
   Technical explanations, Completion, Instruction hygiene.
-- The Completion status footer carries all five fields, including **Docs**.
+- The Completion status footer carries all five fields, including **Docs**, and
+  **Done** names where the commits landed: trunk with sha, unmerged branch with
+  branch and sha, or uncommitted.
 - Total length stays near 200 lines and hard constraints under 15 (instruction hygiene).
 - Project-specific commands, boundaries, and constraints are all in Part 1, not scattered
   into Part 2.
@@ -188,6 +190,19 @@ Part 2 changed, so a project on an older version needs two edits, not one:
    populated — the clause is worthless in a repository where no plan ever lands there.
 
 ## Version
+
+**v1.5** — 2026-12-13. Ten sections, 100 lines, same line count as v1.4.
+
+- **The `Done` field states where the commits landed.** The footer reported what had
+  been built without saying which ref held it, so work committed on a worktree branch
+  could be reported as done while the trunk did not contain it, and a direct trunk
+  commit could be described as a merge. Both happened in the session that produced
+  this version: one unit landed through merge commit `311794f`, while the
+  performance-screen work was committed directly to `master` (`de0219c`, `08c919c`)
+  with its worktree branch left at an older sha. `Done` now names one of three
+  states — on the trunk with the direct or merge sha, on an unmerged branch with the
+  branch and sha, or uncommitted. The wording is added to the existing single line,
+  so the block stays within its 100-line ceiling.
 
 **v1.4** — 2026-11-24. Ten sections, 100 lines.
 
