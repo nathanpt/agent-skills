@@ -339,6 +339,29 @@ Create `index.md` files where they make discovery easier. A directory with no cu
 
 For each generated document, record its generator or command and do not hand-edit generated regions. For each topic document, state when it applies. Keep historical notes out of the entry file unless they remain active constraints.
 
+#### A routing document carries a read contract
+
+A document that routes to further records has the same obligation as `AGENTS.md`:
+say what is read by default and what is not. The reader must be able to trust the
+document without checking the filesystem.
+
+- State the contract in the document itself: what question it answers, that linked
+  records are opened only when working the item they own, and which file is the
+  canonical source for its question.
+- A list of related or reference documents is an audit artifact, not part of the
+  working document. Keep it out of the default read path — in its own inventory
+  file when the document needs a pointer to it — and give every row three facts:
+  its status (canonical, active, historical, missing), the condition for loading
+  it, and whether it is on the default read path.
+- Verify every row against the filesystem when writing it: a path that no longer
+  exists, a closed plan still sitting in `active/`, or a historical document
+  listed beside the canonical one is exactly the drift the inventory exists to
+  prevent. Record missing and retired paths separately with the reason.
+- An inventory answers "what exists, and when do I open it", never "what should I
+  work on next". Open work stays in the working document only.
+- When the project has a test suite and an inventory, make the harness-invariant
+  test check that each listed path exists.
+
 `docs/exec-plans/completed/` is the permanent home of a finished unit's narrative
 and verification evidence. `PROGRESS.md` links to it and keeps one line per
 verified unit; the plan carries the commands, the observed results, and the
@@ -518,6 +541,8 @@ A foundation is complete only when:
   in flight, live blockers, and one next move — every completed unit's narrative and
   evidence is in `docs/exec-plans/completed/` with one line left behind, and no
   decision, roadmap, or per-feature evidence history has a section of its own there;
+- entry documents that link further records state their read contract, and any
+  reference inventory is separate, audit-only, and verified against the filesystem;
 - every created document has a purpose and is not an empty placeholder;
 - startup and verification commands are known or marked unknown;
 - initial feature status is explicit when a feature list exists;

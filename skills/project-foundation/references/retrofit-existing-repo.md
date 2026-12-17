@@ -243,7 +243,9 @@ carry. The file must end up in the standard shape from
 
 1. Re-read every canonical file touched.
 2. Confirm no case-variant was newly created beside an established file.
-3. Confirm referenced files, commands, and paths exist.
+3. Confirm referenced files, commands, and paths exist — every row of a reference
+   inventory against the filesystem — and that a routing document states what is not
+   on its default read path.
 4. Confirm generated regions were not treated as hand-editable.
 5. Confirm stale verification claims were reproduced, corrected, or marked unverified.
 6. Confirm `AGENTS.md` is two-part and Part 2 is byte-identical to the canonical block.

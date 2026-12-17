@@ -660,5 +660,43 @@ class ProjectFoundationLearnHarnessEngineeringAuditTests(unittest.TestCase):
                 self.assertIn(lecture, self.source_index)
 
 
+class ProjectFoundationReferenceReadContractTests(unittest.TestCase):
+    """Guards the read contract at the reference layer: a routing document must say what not to load."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(__file__).parents[1]
+        cls.skill_dir = cls.root / "skills" / "project-foundation"
+        cls.skill = (cls.skill_dir / "SKILL.md").read_text()
+        cls.retrofit = (cls.skill_dir / "references" / "retrofit-existing-repo.md").read_text()
+
+    def test_skill_requires_a_read_contract_at_the_second_hop(self):
+        flat = " ".join(self.skill.split())
+        for phrase in (
+            "A routing document carries a read contract",
+            "say what is read by default and what is not",
+            "audit artifact, not part of the working document",
+            "its status (canonical, active, historical, missing), the condition for loading it, and whether it is on the default read path",
+            "Record missing and retired paths separately with the reason",
+            'An inventory answers "what exists, and when do I open it", never "what should I work on next"',
+            "each listed path exists",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, flat)
+
+    def test_completion_criteria_require_the_inventory_shape(self):
+        completion = self.skill.split("## Completion criteria", 1)[1]
+        flat = " ".join(completion.split())
+        self.assertIn(
+            "reference inventory is separate, audit-only, and verified against the filesystem",
+            flat,
+        )
+
+    def test_retrofit_self_check_covers_inventory_rows(self):
+        flat = " ".join(self.retrofit.split())
+        self.assertIn("every row of a reference inventory against the filesystem", flat)
+        self.assertIn("a routing document states what is not on its default read path", flat)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -28,7 +28,7 @@ Runs one high-rigor, read-only ADR and architecture review through a named revie
 
 Brings a repository to a coherent operating foundation in whichever mode fits: **creation** for a new or early-stage project, **retrofit** for an existing repository that has history, generators, and possibly stale agent context.
 
-Both modes produce the same artifact — a two-part `AGENTS.md` whose Part 1 describes the project and whose Part 2 is a standard rule block shared across every project — plus progressive-disclosure documentation, optional machine-readable feature state, execution plans, and MADR decision records.
+Both modes produce the same artifact — a two-part `AGENTS.md` whose Part 1 describes the project and whose Part 2 is a standard rule block shared across every project — plus progressive-disclosure documentation, optional machine-readable feature state, execution plans, and MADR decision records. A document that routes to further records must state its read contract — what is read by default and what is opened on demand — and any reference inventory lives apart from the working document as an audit artifact whose rows are verified against the filesystem.
 
 Retrofit mode is designed to prevent the failure modes that turn a bootstrap into a regression: case-variant duplicates such as `AGENTS.md` and `agents.md`, architecture documents that restate a stronger existing reference, stale pass or fail counts copied from old instructions, edits inside generator-owned sections, and wasteful subagent fan-out that re-derives known context.
 
